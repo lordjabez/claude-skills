@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Advisory prose linter for the write-as-jud skill.
 
-Usage: voice_lint.py [--mode email|blog|agenda|estimate|feedback] FILE
+Usage: voice_lint.py [--mode email|blog|agenda|estimate|feedback|application] FILE
 
 FILE may be "-" for stdin. Every finding is a warning and the exit code is
 always 0; this is a nudge, not a gate.
@@ -12,12 +12,12 @@ import re
 import sys
 from pathlib import Path
 
-MODES = ("email", "blog", "agenda", "estimate", "feedback")
+MODES = ("email", "blog", "agenda", "estimate", "feedback", "application")
 CAP = 10
-CEILING = {"email": 150, "blog": 700, "feedback": 600}
+CEILING = {"email": 150, "blog": 700, "feedback": 600, "application": 450}
 SKIP_NOT_X = {"agenda"}
 SKIP_FRAMING = {"agenda", "estimate"}
-UNCONTRACTED_MODES = {"email", "blog", "feedback"}
+UNCONTRACTED_MODES = {"email", "blog", "feedback", "application"}
 
 CODE_FENCE = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.DOTALL | re.MULTILINE)
 INLINE_CODE = re.compile(r"`[^`\n]*`")

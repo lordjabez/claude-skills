@@ -68,7 +68,7 @@ Writes prose in my voice: emails, blog posts, social posts, and anything else
 going out under my name. Built from an analysis of about 350 long-form pieces
 and 850 sent emails, with a shared core voice plus modes for email and blog.
 
-Three companion skills build on the core voice for other genres, each derived
+Four companion skills build on the core voice for other genres, each derived
 from its own set of samples:
 
 - `write-estimate`: level-of-effort estimates, pricing rationale, work orders,
@@ -77,6 +77,9 @@ from its own set of samples:
   self-assessments, resumes, bios, and talk tracks for hard conversations
 - `write-agenda`: interview guides, screening agendas, 1-on-1 agendas, and
   question banks
+- `write-application`: cover letters, application essays and short answers,
+  and prep for interviews I'm taking, drawing on a private story catalog
+  (`stories.md`, gitignored) that isn't published
 
 They ship in one plugin because they share the core voice and its linter.
 `scripts/voice_lint.py` is a small, dependency-free, warnings-only check for

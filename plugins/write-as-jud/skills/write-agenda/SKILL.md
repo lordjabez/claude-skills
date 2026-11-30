@@ -8,8 +8,9 @@ description: >-
   gathering feedback on him as a manager. Use whenever he asks to prep, draft,
   or tighten an interview, a phone screen, a 1-on-1, or the questions to ask a
   candidate or a report, even if the word "agenda" never appears. Not for
-  meeting, board, workshop, or event agendas, meeting notes, or talk tracks
-  for hard conversations (use write-feedback).
+  meeting, board, workshop, or event agendas, meeting notes, talk tracks
+  for hard conversations (use write-feedback), or prep for an interview he's
+  taking (use write-application).
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/../write-as-jud/scripts/voice_lint.py *)
 ---
 

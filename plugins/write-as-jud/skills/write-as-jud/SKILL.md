@@ -6,11 +6,11 @@ description: >-
   under his name. Use whenever he asks to draft, write, reply to, rewrite, punch
   up, shorten, or "make this sound like me", and just as readily when he never
   says "as me" but is plainly authoring his own writing rather than the
-  project's. Estimates, feedback and reviews, and interview and
-  1-on-1 agendas have their own skills in this plugin, which build on this
-  one. Do not use it for code, code comments, commit messages, pull request
-  descriptions, or technical documentation, which follow the repo's own
-  conventions instead.
+  project's. Estimates, feedback and reviews, interview and 1-on-1
+  agendas, and job applications and cover letters have their own skills in
+  this plugin, which build on this one. Do not use it for code, code
+  comments, commit messages, pull request descriptions, or technical
+  documentation, which follow the repo's own conventions instead.
 allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/voice_lint.py *)
 ---
 
@@ -35,6 +35,7 @@ voice below and says only what changes:
 | Estimates, pricing rationale, work orders, hours tracking | `write-estimate` |
 | Feedback letters, recommendations, reviews, self-assessments, resumes, bios, hard-conversation talk tracks | `write-feedback` |
 | Interview guides, screening agendas, 1-on-1 agendas and question banks | `write-agenda` |
+| Cover letters, application essays and short answers, his own interview prep | `write-application` |
 
 Then draft, lint, and check the draft against the core below. Most misses are
 failures of the core, not of the mode.
@@ -47,8 +48,9 @@ Run the bundled linter on the draft, with the mode that matches the writing:
 ${CLAUDE_SKILL_DIR}/scripts/voice_lint.py --mode email draft.md
 ```
 
-Modes are `email`, `blog`, `agenda`, `estimate`, and `feedback`. It
-flags mechanical tells: em dashes, phrases from [scripts/tells.txt](scripts/tells.txt),
+Modes are `email`, `blog`, `agenda`, `estimate`, `feedback`, and
+`application`. It flags mechanical tells: em dashes, phrases from
+[scripts/tells.txt](scripts/tells.txt),
 "not X but Y" framing, spelled-out contractions, missing asides, length, and
 throat-clearing openers and closers. Every finding is a warning. Fix the ones
 that are real tells and ignore the rest, such as a phrase inside a quotation.

@@ -1,1 +1,4 @@
 .DS_Store
+
+# Private story catalog for write-application; never commit
+plugins/write-as-jud/skills/write-application/stories.md
