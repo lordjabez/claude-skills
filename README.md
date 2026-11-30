@@ -19,6 +19,7 @@ Then install whichever skills you want:
 /plugin install draw-architecture-diagram@claude-skills
 /plugin install style-of-the-faith@claude-skills
 /plugin install update-documentation@claude-skills
+/plugin install uswds@claude-skills
 /plugin install write-as-jud@claude-skills
 /plugin install write-readme@claude-skills
 ```
@@ -61,6 +62,27 @@ place. Ships a `tokens.css` for HTML and WeasyPrint output, and a
 Reviews `README.md`, `CLAUDE.md`, and other documentation across a repo for
 stale, missing, or contradictory content. Runs in a subagent so the review does
 not consume the main session's context.
+
+### uswds
+
+Builds and audits government web UIs with the
+[U.S. Web Design System](https://designsystem.digital.gov/) (USWDS 3.x). Two
+skills share one set of reference files:
+
+- `build-uswds-ui`: project setup and Sass theming, design tokens,
+  components and patterns, mobile-first layout, and WCAG 2.1 AA practice
+  built in. Favors server-rendered HTML with USWDS's own JavaScript, plus
+  htmx where a page needs partial updates, and React with
+  `react-uswds` only when a single-page app earns it. Ships a page shell
+  rendered from the package's own template, starter Sass, and a JS entry
+  that re-initializes components after htmx swaps without double-binding
+  them.
+- `audit-uswds-ui`: a WCAG 2.1 AA and Section 508 review that combines a
+  static scan of templates and Sass (`scripts/static_scan.py`), axe and
+  pa11y runs, and manual keyboard, reflow, and screen reader checks, and
+  writes findings by severity with the criterion and a USWDS fix.
+
+Version-specific details were verified against `@uswds/uswds` 3.14.0.
 
 ### write-as-jud
 

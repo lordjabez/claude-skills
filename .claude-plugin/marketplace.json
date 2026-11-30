@@ -48,6 +48,16 @@
       "homepage": "https://github.com/lordjabez/claude-skills"
     },
     {
+      "name": "uswds",
+      "source": "./plugins/uswds",
+      "description": "Build and audit government web UIs with the U.S. Web Design System (USWDS 3.x): setup and Sass theming, design tokens, components and patterns, mobile-first layout, and WCAG 2.1 AA / Section 508 conformance. Favors server-rendered HTML with USWDS's own JavaScript and htmx, and ships a starter page shell, an htmx-aware JS entry, and a static scanner for audits.",
+      "category": "design",
+      "author": {
+        "name": "Judson Neer"
+      },
+      "homepage": "https://github.com/lordjabez/claude-skills"
+    },
+    {
       "name": "write-as-jud",
       "source": "./plugins/write-as-jud",
       "description": "Write prose in Judson Neer's voice: emails and blog posts from a shared core voice, plus companion skills for estimates, feedback and reviews, interview and 1-on-1 agendas, and job applications, with an advisory linter for mechanical tells. Published as a worked example of a personal voice skill; fork it and redo the analysis on your own writing.",

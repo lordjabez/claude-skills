@@ -1,0 +1,6 @@
+// Entry point. Settings first, then USWDS, then project styles.
+// To trim the CSS, replace the "uswds" line with the foundation modules plus
+// only the components in use (see components.md).
+@forward "uswds-theme";
+@forward "uswds";
+@forward "project";

@@ -1,0 +1,12 @@
+// Project styles. Reach every value through a token function or u-* mixin,
+// and prefix classes with a project namespace rather than usa-.
+@use "uswds-core" as *;
+
+// USWDS 3.14.0: the footer nav's grid-gap row runs 8px past a 320px
+// viewport, causing sideways scroll (WCAG 1.4.10). Drop the gutter offset
+// below mobile-lg, where the links stack anyway.
+.app-footer-nav > .grid-row {
+  @include at-media-max("mobile-lg") {
+    @include u-margin-x(0);
+  }
+}

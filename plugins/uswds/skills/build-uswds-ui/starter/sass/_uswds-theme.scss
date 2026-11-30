@@ -1,0 +1,15 @@
+// USWDS settings. List only the settings that change from the defaults.
+// Paths are relative to the compiled CSS: static/css -> static/{fonts,img}.
+// A color family setting does not cascade to its grades: set each grade you use.
+@use "uswds-core" with (
+  $theme-font-path: "../fonts",
+  $theme-image-path: "../img",
+  $theme-show-notifications: false,
+  $theme-color-primary-family: "blue",
+  $theme-color-primary-lighter: "blue-10",
+  $theme-color-primary-light: "blue-30",
+  $theme-color-primary: "blue-60v",
+  $theme-color-primary-vivid: "blue-warm-60v",
+  $theme-color-primary-dark: "blue-warm-70v",
+  $theme-color-primary-darker: "blue-warm-80v"
+);
