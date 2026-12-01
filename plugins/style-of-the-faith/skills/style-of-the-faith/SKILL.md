@@ -55,16 +55,25 @@ Use roles first and reach into the full palette only for accents and data.
 The role assignments are defaults, not dogma; any swatch in
 [palette.md](palette.md) is in the faith. The constraints that matter:
 
-- Filament Amber is light, not ink. It fails contrast as text on paper (1.4:1),
-  so use it for fills and highlights on light grounds, and as text only on
-  Longest Night or Mr. Tux Black.
-- Text colors must reach 4.5:1 against their ground. [palette.md](palette.md)
-  lists which swatches pass on paper and on Longest Night.
+- Every text and ground pair must meet WCAG 2.2 AA: 4.5:1 for body text, and
+  3:1 for large text (24px, or about 18.7px bold) and for chart marks and
+  control borders. Check each pair in [contrast.md](contrast.md) before using
+  it.
+- Light text goes only on the 14 dark grounds listed in
+  [contrast.md](contrast.md), from Pure Black through Radiator Rust. Every
+  other swatch is a light ground and takes dark text, normally Mr. Tux Black
+  or Lamplighters' Charcoal.
+- Filament Amber is light, not ink. It fails as text on paper (1.4:1), so use
+  it for fills and highlights on light grounds. As text, it works only on the
+  nine darkest grounds, Longest Night and Mr. Tux Black among them.
 
 ## What to open next
 
-- Every swatch by family and shade, contrast ratios, and chart series order:
+- Every swatch by family and shade, and chart series order with its outline,
+  label, and gap rules:
   [palette.md](palette.md)
+- Which text colors pass on which grounds, both directions, with the WCAG
+  thresholds: [contrast.md](contrast.md)
 - CSS custom properties for every swatch and role, font stacks, and the Google
   Fonts link, for any HTML or WeasyPrint output: [tokens.css](tokens.css)
 - The reader that Python builders of Office files use to look tokens up by

@@ -6,7 +6,8 @@ Neutrals continue to step 7.
 
 Contrast is the WCAG ratio against Parchment Crease (`#F4EFE6`), the default
 page. 4.5 or higher is safe for body text, 3.0 or higher for large text and
-graphical marks only.
+graphical marks only. For any other pair of swatches, see
+[contrast.md](contrast.md).
 
 ## Neutrals
 
@@ -48,22 +49,6 @@ Step 1 of each family is a tint for backgrounds, callouts, and table banding.
 Steps 2 and 3 are for fills and chart marks. Step 4 is for text and strong
 marks.
 
-## Text-safe on paper (4.5:1 or better)
-
-Library Oak 7.0, Speakeasy Crimson 8.3, Well-Watered Plant 5.0, Patinaed
-Filament 5.2, College Ivy Vine 6.5, Vestment Navy 6.8, Longest Night 10.8,
-Dusk Violet 6.2, Shadow Plum 8.2, plus neutrals 5 to 7.
-
-Large text only (3:1): Absinthe Coupe 4.1, Radiator Rust 4.0, Hearthstone 3.6,
-Threshold Cobblestone 3.4, Camel Cashmere Coat 3.3.
-
-Illuminated Brass (2.6) and Filament Amber (1.4) are not text colors on paper.
-
-## Text-safe on Longest Night
-
-Every step-1 tint and paper, Filament Amber 7.8, Crémant Gold 9.8, South-Facing
-Fern 7.1, Plaster Cast Rose 6.0, Museum Porcelain 5.6.
-
 ## Chart series order
 
 For categorical data on a paper ground, assign in this order and stop adding
@@ -75,6 +60,24 @@ hues before you run out of meaning. Past five series, group or facet instead.
 4. Rosemary Garnish `#67A776`
 5. Dusk Violet `#724B75`
 6. Camel Cashmere Coat `#A67C52`
+
+Series marks need 3:1 against the chart ground. On Parchment Crease, Filament
+Amber (1.39) and Rosemary Garnish (2.49) fall short; the other four pass.
+Handle any series below 3:1 one of two ways:
+
+- **Outline it.** Give bars, areas, slices, and points a 1 to 1.5px stroke in
+  the step-4 swatch of the same family, such as Well-Watered Plant for Rosemary
+  Garnish. Gold's step 4, Illuminated Brass, is too light (2.6), so Filament
+  Amber takes Mr. Tux Black.
+- **Label it directly.** Name every series on the chart itself, or give the
+  values in an accompanying table. Then the colors no longer carry the meaning
+  alone. Lines and small points can't take a useful outline, so a line or
+  scatter series below 3:1 must be labeled.
+
+Separate adjacent marks, such as stacked segments, touching bars, and pie
+slices, with a 1px Parchment Crease gap. Neighboring series can be nearly the
+same lightness (Hearthstone and Rosemary Garnish are 1.43:1 against each other),
+and the gap keeps their boundary visible.
 
 For sequential data, run one family from step 1 to step 4. For diverging data,
 pair Blue and Orange through a Parchment Crease midpoint.
