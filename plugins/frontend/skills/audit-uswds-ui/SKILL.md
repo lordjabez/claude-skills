@@ -9,11 +9,15 @@ description: >-
   findings by severity with the WCAG success criterion and a fix that uses
   USWDS components and tokens. Use when a developer asks to audit, review,
   check, test, or scan a page, site, template, component, or pull request
-  for accessibility, 508 compliance, WCAG, USWDS compliance, mobile
-  responsiveness, or input to an ACR or VPAT on a government site, or asks
-  whether a UI is accessible or "passes", even if USWDS is never named. To
-  build or change UI, use build-uswds-ui instead.
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/static_scan.py *)
+  for accessibility, 508 compliance, WCAG, USWDS compliance, or input to
+  an ACR or VPAT on a government site, or asks
+  whether a UI is accessible or "passes" on a government site, even if
+  USWDS is never named. For automated tool runs alone on any site, use
+  check-accessibility; to build or change UI, use build-uswds-ui.
+allowed-tools:
+  - Bash(${CLAUDE_SKILL_DIR}/scripts/static_scan.py *)
+  - Bash(${CLAUDE_SKILL_DIR}/../check-accessibility/scripts/summarize.py *)
+  - Bash(${CLAUDE_SKILL_DIR}/../check-responsiveness/scripts/check_responsiveness.py *)
 ---
 
 # Audit USWDS UI
@@ -63,18 +67,17 @@ both `uswds.min.js` and a framework port.
 
 ## 3. Automated checks on rendered pages
 
-Run both tools, since their rule sets overlap only partly:
+Follow `${CLAUDE_SKILL_DIR}/../check-accessibility/SKILL.md` for the sampled
+pages and states. It runs pa11y (axe-core and HTML_CodeSniffer) at 320px and
+1280px, reaches modals, error states, and logged-in pages with Playwright,
+and summarizes everything into one table by rule with the WCAG criterion.
+Rate its rows with the severity scale in section 5, and take "tools and
+versions" for the report from its summary header.
 
-```bash
-npx pa11y --runner axe --runner htmlcs --standard WCAG2AA --reporter json <url>
-npx @axe-core/cli <url> --tags wcag2a,wcag2aa,wcag21a,wcag21aa --exit
-```
-
-Run each at a 320px and a 1280px viewport (pa11y: `--config` with
-`viewport`; axe CLI: test through a browser at that width) because the
-mobile nav and stacked tables render different markup. For pages behind a
-login, or states such as an open modal or a form with errors, use a
-Playwright script with `@axe-core/playwright` to reach the state first.
+Then run `${CLAUDE_SKILL_DIR}/../check-responsiveness/SKILL.md` with the USWDS
+widths listed in `${CLAUDE_SKILL_DIR}/../build-uswds-ui/responsive.md`. Its
+overflow findings and screenshots are the evidence for 1.4.10 Reflow in
+step 4.
 
 ## 4. Manual checks
 
@@ -85,9 +88,10 @@ sampled page:
    operable with Enter or Space, in reading order, with a visible focus ring
    and no traps. Skipnav is the first stop and works. Menus, accordions,
    and modals open and close, and Escape closes modals.
-2. **Reflow and zoom**: at 320px wide, and at 200% zoom on desktop, nothing
-   scrolls sideways (except data tables in their container), nothing clips
-   or overlaps, and the mobile menu works.
+2. **Reflow and zoom**: the check-responsiveness run from step 3 covers 320px
+   wide. Also zoom to 200% on desktop and confirm nothing scrolls sideways
+   (except data tables in their container), clips, or overlaps, and that
+   the mobile menu works.
 3. **Text spacing**: apply the WCAG 1.4.12 values and confirm nothing clips.
 4. **Structure**: list headings and landmarks (VoiceOver rotor, NVDA
    elements list, or the accessibility tree in browser devtools). One `h1`,
@@ -133,9 +137,6 @@ shared partial or Sass file where the fix belongs.
 
 ## Failure modes
 
-- **axe CLI fails with a ChromeDriver version error.** Install a matching
-  driver (`npx browser-driver-manager install chrome`) or run axe through
-  pa11y or Playwright instead.
 - **Clean automated results reported as "compliant".** Automated tools
   cover a minority of WCAG. Report them as one input and finish the manual
   checks.

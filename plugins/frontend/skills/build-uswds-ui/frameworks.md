@@ -6,15 +6,24 @@ those only call each component's `on()` and `off()` from lifecycle hooks.
 Framework ports are community projects that USWDS lists without endorsing.
 
 Pick the lightest row that meets the need, and state the reason when
-choosing a heavier one.
+choosing a heavier one. The Level column uses the progressive complexity
+levels from `choose-frontend-complexity` in this plugin, which decides when
+to climb; this file covers how each level works with USWDS.
 
-| Need | Stack | JS shipped |
-| --- | --- | --- |
-| Content site, forms, CRUD, multi-step flows | Server-rendered HTML, `uswds.min.js` | ~79 KB min |
-| Parts of a page update without reload | Server-rendered HTML, htmx, bundled `starter/js/app.js` | ~72 KB min plus htmx |
-| Rich client state, offline, or an existing SPA | React with `@trussworks/react-uswds` | React plus library |
-| Existing Angular or Vue app | That framework, calling USWDS `on`/`off` in lifecycle hooks | framework plus USWDS |
-| Clickable prototype, no build | Package `dist/` files linked directly | ~79 KB min |
+| Level | Need | Stack | JS shipped |
+| --- | --- | --- | --- |
+| 1 | Content site, forms, CRUD, multi-step flows | Server-rendered HTML, `uswds.min.js` | ~79 KB min |
+| 2 | Parts of a page update without reload | Server-rendered HTML, htmx, bundled `starter/js/app.js` | ~72 KB min plus htmx |
+| 3 | Client polish htmx can't do, such as live validation | Level 2 plus small vanilla modules imported into `app.js` | a few KB more |
+| 4 | A complex, stateful, reusable widget USWDS lacks | Level 3 plus a light-DOM web component | Lit ~16 KB min plus the widget |
+| 5 | Rich client state, offline, or an existing SPA | React with `@trussworks/react-uswds` | React plus library |
+| 5 | Existing Angular or Vue app | That framework, calling USWDS `on`/`off` in lifecycle hooks | framework plus USWDS |
+| 1 | Clickable prototype, no build | Package `dist/` files linked directly | ~79 KB min |
+
+USWDS shifts two levels. `uswds.min.js` belongs to the level-1 baseline,
+since components such as the banner and accordion need it, and level 3 is
+small because USWDS's JS already covers disclosure, menus, modals, the combo
+box, and the date picker.
 
 Server rendering works with any template engine (Jinja2, ERB, Thymeleaf,
 Go templates, and so on). Copy USWDS markup into partials or macros, one per
@@ -66,6 +75,21 @@ Also for htmx swaps:
 
 Alpine adds little next to USWDS JS, which already handles disclosure,
 menus, and modals. Write a few lines of vanilla JS instead.
+
+## Web components (level 4)
+
+Write custom elements, with or without Lit, when a widget USWDS doesn't
+offer is stateful and reused. Two rules keep USWDS working inside them:
+
+- Render into light DOM. USWDS CSS is global and doesn't reach inside
+  shadow DOM, so `usa-` classes there render unstyled. In Lit, override
+  `createRenderRoot() { return this; }`.
+- If the element renders USWDS components that need enhancing (combo box,
+  date picker, and the others listed above), call each behavior's
+  `init(this)` once its markup is in place (`firstUpdated` in Lit). The
+  delegated listeners from `on(document.body)` already cover a light-DOM
+  subtree, so calling `on(this)` would double them, the same trap as with
+  htmx swaps.
 
 ## React
 

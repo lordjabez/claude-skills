@@ -80,9 +80,11 @@ mixin instead.
 
 ## Check
 
-Test at 320px (the WCAG reflow width, also 400% zoom at 1280), 480, 640,
-1024, and 1400 if `widescreen` is on, in both orientations on a phone. At
-every width: no sideways page scroll, no clipped or overlapping text, every
-control reachable, and the nav usable. Also apply the WCAG 1.4.12 text
+Run `check-responsiveness` in this plugin with its default widths plus the
+USWDS breakpoints and one pixel below each:
+`--widths 320,360,390,479,480,639,640,1023,1024,1280` (add 1399 and 1400 if
+`widescreen` is on). It reports sideways scroll and the elements causing
+it, and its screenshot checklist covers clipped text, the nav, and tap
+targets. It doesn't cover text spacing, so also apply the WCAG 1.4.12 text
 spacing values (line height 1.5, paragraph spacing 2em, letter spacing
 0.12em, word spacing 0.16em) with a bookmarklet and confirm nothing clips.

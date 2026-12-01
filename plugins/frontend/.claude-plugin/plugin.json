@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "description": "Build, review, and test web front-ends: choose how much client-side complexity a feature needs (progressive complexity, from server-rendered HTML and htmx up to a full framework), build and theme government UIs with the U.S. Web Design System (USWDS 3.x), and check any site for WCAG 2.1 AA accessibility, mobile responsiveness at common device widths, and performance on low-end phones and slow networks. Includes a USWDS conformance audit, a USWDS starter page shell, and bundled scripts for each check.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Judson Neer",
+    "email": "jud@greyflannelconsulting.com"
+  },
+  "homepage": "https://github.com/lordjabez/claude-skills",
+  "license": "MIT"
+}

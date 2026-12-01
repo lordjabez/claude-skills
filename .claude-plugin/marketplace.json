@@ -28,6 +28,16 @@
       "homepage": "https://github.com/lordjabez/claude-skills"
     },
     {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "Build, review, and test web front-ends: choose how much client-side complexity a feature needs (progressive complexity, from server-rendered HTML and htmx up to a full framework), build and theme government UIs with the U.S. Web Design System (USWDS 3.x), and check any site for WCAG 2.1 AA accessibility, mobile responsiveness at common device widths, and performance on low-end phones and slow networks. Includes a USWDS conformance audit, a USWDS starter page shell, and bundled scripts for each check.",
+      "category": "design",
+      "author": {
+        "name": "Judson Neer"
+      },
+      "homepage": "https://github.com/lordjabez/claude-skills"
+    },
+    {
       "name": "style-of-the-faith",
       "source": "./plugins/style-of-the-faith",
       "description": "Visual identity for the Church of the Incandescent Filaments: named palette, typography, and color roles, centralized so deck, document, and artifact skills share one source of truth.",
@@ -42,16 +52,6 @@
       "source": "./plugins/update-documentation",
       "description": "Reviews and updates a repo's documentation (README.md, CLAUDE.md, and any other docs) against the current code, using a subagent so the review stays out of the main context.",
       "category": "productivity",
-      "author": {
-        "name": "Judson Neer"
-      },
-      "homepage": "https://github.com/lordjabez/claude-skills"
-    },
-    {
-      "name": "uswds",
-      "source": "./plugins/uswds",
-      "description": "Build and audit government web UIs with the U.S. Web Design System (USWDS 3.x): setup and Sass theming, design tokens, components and patterns, mobile-first layout, and WCAG 2.1 AA / Section 508 conformance. Favors server-rendered HTML with USWDS's own JavaScript and htmx, and ships a starter page shell, an htmx-aware JS entry, and a static scanner for audits.",
-      "category": "design",
       "author": {
         "name": "Judson Neer"
       },

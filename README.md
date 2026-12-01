@@ -17,9 +17,9 @@ Then install whichever skills you want:
 ```bash
 /plugin install create-skill@claude-skills
 /plugin install draw-architecture-diagram@claude-skills
+/plugin install frontend@claude-skills
 /plugin install style-of-the-faith@claude-skills
 /plugin install update-documentation@claude-skills
-/plugin install uswds@claude-skills
 /plugin install write-as-jud@claude-skills
 /plugin install write-readme@claude-skills
 ```
@@ -63,26 +63,43 @@ Reviews `README.md`, `CLAUDE.md`, and other documentation across a repo for
 stale, missing, or contradictory content. Runs in a subagent so the review does
 not consume the main session's context.
 
-### uswds
+### frontend
 
-Builds and audits government web UIs with the
-[U.S. Web Design System](https://designsystem.digital.gov/) (USWDS 3.x). Two
-skills share one set of reference files:
+Builds, reviews, and tests web front-ends. Six skills:
 
-- `build-uswds-ui`: project setup and Sass theming, design tokens,
-  components and patterns, mobile-first layout, and WCAG 2.1 AA practice
-  built in. Favors server-rendered HTML with USWDS's own JavaScript, plus
-  htmx where a page needs partial updates, and React with
-  `react-uswds` only when a single-page app earns it. Ships a page shell
-  rendered from the package's own template, starter Sass, and a JS entry
-  that re-initializes components after htmx swaps without double-binding
-  them.
-- `audit-uswds-ui`: a WCAG 2.1 AA and Section 508 review that combines a
-  static scan of templates and Sass (`scripts/static_scan.py`), axe and
-  pa11y runs, and manual keyboard, reflow, and screen reader checks, and
-  writes findings by severity with the criterion and a USWDS fix.
+- `choose-frontend-complexity`: decides how much client-side complexity a
+  page or feature gets, following Loren Stewart's
+  [Progressive Complexity Manifesto](https://www.lorenstew.art/blog/progressive-complexity-manifesto).
+  Five levels run from static HTML through htmx, vanilla JS, and web
+  components to a full framework; work starts at htmx and climbs only when a
+  named problem demands it, with the reason recorded. Also reviews an
+  existing front-end for features built above the level they need.
+- `build-uswds-ui`: builds government UIs with the
+  [U.S. Web Design System](https://designsystem.digital.gov/) (USWDS 3.x):
+  project setup and Sass theming, design tokens, components and patterns,
+  mobile-first layout, and WCAG 2.1 AA practice built in. Maps each
+  complexity level to a USWDS stack, from USWDS's own JavaScript and htmx to
+  light-DOM web components and `react-uswds`. Ships a page shell rendered
+  from the package's own template, starter Sass, and a JS entry that
+  re-initializes components after htmx swaps without double-binding them.
+- `audit-uswds-ui`: a WCAG 2.1 AA and Section 508 review of a USWDS site
+  that combines a static scan of templates and Sass
+  (`scripts/static_scan.py`), the automated checks below, and manual
+  keyboard, reflow, and screen reader checks, and writes findings by
+  severity with the criterion and a USWDS fix.
+- `check-accessibility`: runs automated WCAG 2.1 AA tools (axe-core and
+  pa11y) against rendered pages of any site and collapses their output into
+  one deduplicated findings table, stating what automation can't cover.
+- `check-responsiveness`: loads pages at common device widths, weighted toward
+  low-cost Android phones, and reports horizontal overflow, the elements
+  causing it, zoom-blocking viewports, and undersized text, with
+  screenshots for a visual pass.
+- `check-performance`: measures loading and rendering with Lighthouse
+  (default mobile and a harsher low-end profile) and PageSpeed Insights for
+  public URLs, and compares the medians against Core Web Vitals and
+  page-weight budgets.
 
-Version-specific details were verified against `@uswds/uswds` 3.14.0.
+USWDS version-specific details were verified against `@uswds/uswds` 3.14.0.
 
 ### write-as-jud
 

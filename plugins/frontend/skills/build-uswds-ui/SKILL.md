@@ -57,8 +57,9 @@ For a new project, the default is server-rendered HTML with USWDS's own JS,
 and htmx when parts of a page need to update without a full reload. It is
 the lightest option and matches how USWDS is built: semantic HTML first, with
 JS adding behavior on top. Move to a SPA only when the app needs it, and say
-why. frameworks.md has the decision table and the integration code for each
-option.
+why. When the choice isn't obvious, `choose-frontend-complexity` in this
+plugin decides the level and when to climb. frameworks.md maps each level to
+its USWDS stack and has the integration code.
 
 ## 3. Compose the UI from USWDS parts, in this order
 
@@ -89,12 +90,13 @@ grades are cheap at creation time and expensive to retrofit.
 
 - Compile Sass with no errors and no warnings from project files. USWDS
   compile warnings usually flag a bad setting or token.
-- Load the page at 320, 640, and 1024 CSS px wide. Nothing scrolls
-  sideways at 320 except data tables in their scroll container.
-- Run axe against the rendered page:
-  `npx @axe-core/cli <url> --tags wcag2a,wcag2aa,wcag21a,wcag21aa`.
-  Automated tools test only part of WCAG, so also tab through every control
-  and confirm a visible focus ring and a logical order.
+- Run `check-responsiveness` with the USWDS widths in responsive.md. Nothing
+  scrolls sideways at 320 except data tables in their scroll container.
+- Run `check-accessibility` against the rendered page. Automated tools
+  test only part of WCAG, so also tab through every control and confirm a
+  visible focus ring and a logical order.
+- For a new page template or a new level of JS, run `check-performance` on
+  its low-end profile.
 - For a full conformance review, hand off to `audit-uswds-ui`.
 
 ## Failure modes
