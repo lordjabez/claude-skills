@@ -65,7 +65,7 @@ not consume the main session's context.
 
 ### frontend
 
-Builds, reviews, and tests web front-ends. Six skills:
+Builds, reviews, and tests web front-ends. Seven skills:
 
 - `choose-frontend-complexity`: decides how much client-side complexity a
   page or feature gets, following Loren Stewart's
@@ -74,6 +74,12 @@ Builds, reviews, and tests web front-ends. Six skills:
   components to a full framework; work starts at htmx and climbs only when a
   named problem demands it, with the reason recorded. Also reviews an
   existing front-end for features built above the level they need.
+- `simplify-ui`: keeps interface text and hierarchy sparse while building
+  any UI. Every word on screen must be a label, a value, or a live status;
+  eyebrows, stacked subheadings, intro paragraphs, and help text get cut,
+  with room for a single hint line at the field on forms people use rarely.
+  Leaves accessibility to `check-accessibility` instead of adding text in
+  anticipation of it.
 - `build-uswds-ui`: builds government UIs with the
   [U.S. Web Design System](https://designsystem.digital.gov/) (USWDS 3.x):
   project setup and Sass theming, design tokens, components and patterns,
