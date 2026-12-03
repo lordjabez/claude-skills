@@ -78,6 +78,11 @@ The role assignments are defaults, not dogma; any swatch in
   Fonts link, for any HTML or WeasyPrint output: [tokens.css](tokens.css)
 - The reader that Python builders of Office files use to look tokens up by
   name: [tokens.py](tokens.py)
+- Custom chat emoji (hearts, cats, Edison bulbs, and a few more) as 128x128
+  PNGs plus one animated GIF, sized for Slack and Discord upload, in `emoji/`.
+  Each file is named as the emoji should be named. After a palette change,
+  rebuild them with `uv run --script emoji/build_emoji.py` (needs cairo; on
+  macOS prefix `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib`).
 
 ## Using it from another skill
 
