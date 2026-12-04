@@ -68,6 +68,9 @@ GCP services come from draw.io's GCP icon library, which inserts them as
 rather than hand-writing the SVG. Keep `verticalLabelPosition=bottom;
 labelBackgroundColor=#ffffff`.
 
+Generic icons come from `scripts/icon_style.py`, described in
+[generic-icons.md](generic-icons.md).
+
 ## Edges
 
 Internal connection:

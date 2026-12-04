@@ -20,7 +20,7 @@
     {
       "name": "draw-architecture-diagram",
       "source": "./plugins/draw-architecture-diagram",
-      "description": "Draw cloud architecture and data-flow diagrams as draw.io XML the way Judson Neer lays them out: one boundary, layers from users to business logic to data to background jobs, external systems around the edge. Includes the recurring draw.io style strings.",
+      "description": "Draw cloud architecture and data-flow diagrams as draw.io XML the way Judson Neer lays them out: one boundary, layers from users to business logic to data to background jobs, external systems around the edge. Includes the recurring draw.io style strings and a vendor-neutral icon set for generic diagrams.",
       "category": "design",
       "author": {
         "name": "Judson Neer"

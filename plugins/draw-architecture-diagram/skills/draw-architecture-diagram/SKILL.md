@@ -114,6 +114,10 @@ explicitly, with ports on the edges.
   Only", "As-Built" / "Analytics Extension".
 - **Porting between clouds keeps the layout identical** and swaps the icons
   and service names. Readers should be able to diff the two pages by eye.
+- **Generic diagrams use the vendor-neutral icon set** in place of AWS, GCP,
+  or Azure icons, when a generic or cloud-agnostic diagram is asked for. Open
+  [generic-icons.md](generic-icons.md) for the icons, styles, colors, and the
+  script that turns them into draw.io styles.
 - Keep open questions on a page of their own, named "Questions", as short
   bullets ("Managed search? Elasticsearch on Compute Engine or alternative?").
 - Name files `<System>_<Cloud>_Infrastructure_<YYYYMMDD>` when versioning by
@@ -133,7 +137,8 @@ Exact draw.io style strings for the recurring elements are in
    compute, the data row, external clouds, and a CI/CD panel with its deploy
    edges. Relabel it, delete the parts the
    system doesn't have, and for AWS swap the icons and boundary using
-   [reference.md](reference.md) while keeping the positions.
+   [reference.md](reference.md) while keeping the positions. For a generic
+   diagram, swap in icons from [generic-icons.md](generic-icons.md) instead.
 2. For other archetypes, write `.drawio` XML using the styles in
    [reference.md](reference.md). Mixing icon generations (`aws3` and `aws4`)
    is normal in his files, so icon-set purity isn't worth effort.

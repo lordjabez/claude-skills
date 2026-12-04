@@ -46,7 +46,8 @@ business logic to data to background jobs, and external systems as clouds
 around the edge. Covers four archetypes (application, data platform, pipeline,
 multi-tenant concept), edge and label conventions, porting between clouds, and
 the exact draw.io style strings for the recurring elements. Ships a sanitized
-`template.drawio` as the starting point for application diagrams.
+`template.drawio` as the starting point for application diagrams, and a
+vendor-neutral icon set in four styles and seven colors for generic diagrams.
 
 ### style-of-the-faith
 
