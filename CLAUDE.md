@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Claude Code plugin marketplace. Content is almost entirely Markdown skills; the code is a handful of small helper scripts bundled with skills (the voice linter, `tokens.py`, `icon_style.py`, and the `frontend` checkers). Python scripts are stdlib-only and run directly, except two PEP 723 scripts that `uv run` resolves: `check-responsiveness/scripts/check_responsiveness.py` (Playwright) and `style-of-the-faith/emoji/build_emoji.py` (cairosvg and Pillow). There is no build step.
+A Claude Code plugin marketplace. Content is almost entirely Markdown skills; the code is a handful of small helper scripts bundled with skills (the voice linter, `tokens.py`, `icon_style.py`, and the `frontend` checkers). Python scripts are stdlib-only and run directly, except three PEP 723 scripts that `uv run` resolves: `check-responsiveness/scripts/check_responsiveness.py` and `simplify-ui/scripts/ui_lint.py` (both Playwright), and `style-of-the-faith/emoji/build_emoji.py` (cairosvg and Pillow). There is no build step.
 
 ## Commands
 

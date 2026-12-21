@@ -10,6 +10,7 @@ description: >-
   any framework, and when a developer says a UI is cluttered, wordy, busy,
   noisy, over-decorated, or looks AI-generated, or asks to tighten,
   declutter, or review its copy or styling, even if "simplify" is never said.
+allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/ui_lint.py *)
 ---
 
 # Simplify UI
@@ -124,15 +125,18 @@ remain.
 1. **Building:** write labels, values, and statuses only. Reach for any
    other text only when the rarely-used-interface section calls for it. Lay
    out with spacing and type before adding any container or color.
-2. **Review pass before finishing,** and when asked to declutter an
-   existing UI: list every visible text node on each screen, mark each as
-   label, value, status, or explanation, and delete the explanations not
-   covered by "Text that stays". Then count heading levels per region and
-   collapse any stack deeper than one.
-3. **Visual pass:** look at the rendered screen where possible. Name what
-   each container, color, icon, badge, and animation shows, and remove those
-   that show nothing.
-4. **Check:** run `check-accessibility` on the result and fix what it
+2. **Lint,** before finishing and when asked to declutter an existing UI:
+   `"${CLAUDE_SKILL_DIR}/scripts/ui_lint.py" URL_OR_FILE... --out DIR`, with
+   DIR outside the repo. It flags likely clutter, lists all visible text, and
+   saves a screenshot. Findings are advisory, so keep what passes the tests.
+   First run: `uv run --with playwright playwright install chromium`.
+3. **Review pass:** mark each line of the text list as label, value, status,
+   or explanation, and delete explanations not covered by "Text that stays".
+   Then open the screenshot, name what each container, color, icon, and pill
+   shows, and remove those that show nothing.
+4. **Fresh reviewer,** only when decluttering a UI built without this skill
+   or when a developer asks for one: follow [review.md](review.md), once.
+5. **Check:** run `check-accessibility` on the result and fix what it
    reports.
 
 [examples.md](examples.md) has before-and-after rewrites of common screens.

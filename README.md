@@ -82,6 +82,9 @@ Builds, reviews, and tests web front-ends. Seven skills:
   with room for a single hint line at the field on forms people use rarely.
   Every border, color, icon, badge, and animation must show state, grouping,
   priority, or what's interactive. A project's design system or brand wins.
+  A bundled linter (`scripts/ui_lint.py`) flags likely clutter on the
+  rendered page and lists its visible text, and a one-pass fresh reviewer is
+  available for decluttering existing screens.
   Leaves accessibility to `check-accessibility` instead of adding text in
   anticipation of it.
 - `build-uswds-ui`: builds government UIs with the
