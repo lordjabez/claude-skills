@@ -120,8 +120,9 @@ data from the pages they captured.
 Credentials come from environment variables or the keychain and are never
 written to a file, a command line, or a screenshot's URL. For a token or
 header scheme, put the full `Authorization` value in an env var and pass
-`--auth-header-env VAR`. The header goes to every origin the page loads
-from, so use it only with trusted pages. For form logins, write a throwaway
+`--auth-header-env VAR`. The header goes only to the exact origin of each
+URL tested, so give the final URL if the site redirects to another host or
+scheme, and expect an API on a separate host to go without it. For form logins, write a throwaway
 Playwright script in the scratchpad that reads the username and password
 from the environment, then reuse the browser context to take the shots.
 Do not save Playwright storage-state files into the repo.
