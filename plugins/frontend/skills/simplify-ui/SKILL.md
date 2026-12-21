@@ -1,23 +1,25 @@
 ---
 name: simplify-ui
 description: >-
-  Keeps interface text and hierarchy sparse: every word on screen must be a
-  label, a value, or a live status, with no eyebrows stacked over headings
-  and subheadings, intro paragraphs, captions that explain a section, or
-  help text people stop reading after their first visit. Use whenever
-  Claude builds or changes a page, screen, form, dashboard, admin tool,
-  component, or HTML artifact in any framework, and when a developer says a
-  UI is cluttered, wordy, busy, noisy, or has too much text, or asks to
-  tighten, declutter, or review its copy, even if "simplify" is never said.
+  Keeps interfaces sparse in both text and visuals. Every word on screen must
+  be a label, a value, or a live status, with no eyebrows, intro paragraphs,
+  or help text people stop reading after their first visit. Every border,
+  color, shadow, icon, badge, and animation must show state, grouping,
+  priority, or what's interactive. Use whenever Claude builds or changes a
+  page, screen, form, dashboard, admin tool, component, or HTML artifact in
+  any framework, and when a developer says a UI is cluttered, wordy, busy,
+  noisy, over-decorated, or looks AI-generated, or asks to tighten,
+  declutter, or review its copy or styling, even if "simplify" is never said.
 ---
 
 # Simplify UI
 
 Interfaces are for doing things. Text that explains the interface gets read
-once, if at all, and then sits in the way for every visit after. Build
-sparse from the start, and cut on review.
+once, if at all, and then sits in the way for every visit after. Decoration
+competes with the content on every visit. Build sparse from the start, and
+cut on review.
 
-## The test
+## The text test
 
 Every piece of text on screen has to be one of these:
 
@@ -43,13 +45,36 @@ of how to use a control whose label already says it. Cut it.
   control, drop the heading. If two adjacent sections each hold a few
   items, merge them.
 - **Labels are short nouns; buttons are verbs.** "Export CSV" says it all.
-  Nothing next to a button restates what it does.
+  Nothing next to a button restates what it does. A disabled button keeps
+  its action label, and what it's waiting for goes beside it as a status.
+- **Use the person's words.** Name things as the people using the screen
+  would. Database fields, queue states, architecture, the tech stack, and
+  wording from the build request stay out of the interface.
 - **Empty states say what's missing and offer the action.** "No reports
   yet" and a "New report" button. No tutorial.
 - **Numbers carry their own meaning.** Label the metric and show the value.
   A caption explaining what the metric means belongs in documentation.
-- **No decorative text.** Badges, pills, and icons with words earn a place
-  only as status.
+- **Status by exception.** A badge or pill marks something that differs from
+  normal or needs action. A state that is always true gets no badge.
+
+## The visual test
+
+Every border, background, color, shadow, icon, and animation has to show one
+of these: **state**, **grouping**, **priority**, or **what's interactive**.
+Anything else is decoration. Cut it.
+
+- **Separate with space first,** then a divider, then a card. A card holds an
+  item that stands on its own, and cards don't nest.
+- **Size follows priority.** The main task gets the most room and secondary
+  details stay compact. Equal tiles are for items of equal weight.
+- **Motion means work in progress or a change** the person needs to notice.
+  Anything at rest stays still.
+- **Icons aid recognition.** Use one consistent set, and only where the icon
+  is faster to find than the word. No emoji in headings, navigation, or
+  controls.
+- **Palette and type come from the project's design system or brand,** and
+  its rules win over these. Without one, use neutrals, one accent color
+  reserved for actions and selection, flat fills, and a plain sans-serif.
 
 ## Text that stays
 
@@ -62,6 +87,8 @@ an intro block:
 - Consequences of irreversible or costly actions, in the confirmation
   itself ("Deletes 14 invoices. This can't be undone.").
 - Units and time zones next to values that would be ambiguous without them.
+- Facts that change whether someone proceeds, such as who will see what they
+  submit, at the point where they decide.
 
 ## Interfaces people use rarely
 
@@ -95,13 +122,17 @@ remain.
 ## Workflow
 
 1. **Building:** write labels, values, and statuses only. Reach for any
-   other text only when the rarely-used-interface section calls for it.
+   other text only when the rarely-used-interface section calls for it. Lay
+   out with spacing and type before adding any container or color.
 2. **Review pass before finishing,** and when asked to declutter an
    existing UI: list every visible text node on each screen, mark each as
    label, value, status, or explanation, and delete the explanations not
    covered by "Text that stays". Then count heading levels per region and
    collapse any stack deeper than one.
-3. **Check:** run `check-accessibility` on the result and fix what it
+3. **Visual pass:** look at the rendered screen where possible. Name what
+   each container, color, icon, badge, and animation shows, and remove those
+   that show nothing.
+4. **Check:** run `check-accessibility` on the result and fix what it
    reports.
 
 [examples.md](examples.md) has before-and-after rewrites of common screens.

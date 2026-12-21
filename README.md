@@ -76,10 +76,12 @@ Builds, reviews, and tests web front-ends. Seven skills:
   components to a full framework; work starts at htmx and climbs only when a
   named problem demands it, with the reason recorded. Also reviews an
   existing front-end for features built above the level they need.
-- `simplify-ui`: keeps interface text and hierarchy sparse while building
-  any UI. Every word on screen must be a label, a value, or a live status;
+- `simplify-ui`: keeps interface text and visuals sparse while building any
+  UI. Every word on screen must be a label, a value, or a live status;
   eyebrows, stacked subheadings, intro paragraphs, and help text get cut,
   with room for a single hint line at the field on forms people use rarely.
+  Every border, color, icon, badge, and animation must show state, grouping,
+  priority, or what's interactive. A project's design system or brand wins.
   Leaves accessibility to `check-accessibility` instead of adding text in
   anticipation of it.
 - `build-uswds-ui`: builds government UIs with the

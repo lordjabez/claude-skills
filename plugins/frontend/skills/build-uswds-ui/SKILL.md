@@ -75,8 +75,9 @@ its USWDS stack and has the integration code.
    `@include at-media("tablet")`), never a raw hex or pixel value. Prefix
    custom classes with a project namespace, not `usa-`.
 
-Keep the text on each page to labels, values, and status, following
-`simplify-ui` (`${CLAUDE_SKILL_DIR}/../simplify-ui/SKILL.md`). Government
+Keep the text on each page to labels, values, and status, and the visuals
+free of decoration, following `simplify-ui`
+(`${CLAUDE_SKILL_DIR}/../simplify-ui/SKILL.md`). Government
 forms are often used rarely, so read its section on those before adding
 help text.
 

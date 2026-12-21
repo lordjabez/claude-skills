@@ -45,6 +45,56 @@ Open tickets
 The caption defines the label in more words. The change since yesterday is
 a status and earns its place.
 
+## Card grid
+
+Before:
+
+```text
++- card -----------------------------------------------+
+| 🚚 Shipments                      (● ACTIVE, pulsing) |
+| +- card -------+ +- card -------+ +- card ---------+ |
+| | 📦 In transit | | ✅ Delivered | | ⚠️ Delayed     | |
+| | 31           | | 208          | | 3              | |
+| +--------------+ +--------------+ +----------------+ |
++------------------------------------------------------+
+```
+
+After:
+
+```text
+Shipments                                  (h1)
+3 delayed   31 in transit   208 delivered
+
+Delayed                                    (h2)
+#4471   Tulsa    2 days late   [Contact carrier]
+#4480   Mobile   1 day late    [Contact carrier]
+#4492   Boise    1 day late    [Contact carrier]
+```
+
+The page is always active, so the badge goes. Spacing does the grouping the
+nested cards did. The delayed shipments are the ones needing action, so they
+get the room, and the accent color goes to their buttons.
+
+## Import screen
+
+Before:
+
+```text
+Your upload is in the queue. Records are parsed asynchronously.
+[Select rows to import]                    (disabled)
+```
+
+After:
+
+```text
+Reading contacts.csv...
+[Import]                                   (disabled)   No rows selected
+```
+
+The person cares about their file, whatever the server is doing with it. The
+button names its action in every state, and the status beside it says what
+it's waiting for.
+
 ## Settings section
 
 Before:
