@@ -99,11 +99,10 @@ is what real users on real devices saw over 28 days, and it is the only source
 of INP. When they disagree, trust field data and use the lab to find causes.
 
 An API key is optional but the anonymous quota is often exhausted (HTTP 429).
-Read a key from an environment variable (`$PSI_API_KEY`) or the macOS keychain
-(`security find-generic-password -s psi-api-key -w`). Never write the key to a
-file or the repo, and never echo it or show it in output. Pass it as a
-header read from stdin so it stays off the command line; setup and the exact
-command are in reference.md.
+To use one, follow "Using an API key" in reference.md exactly: its commands
+pipe the key from the macOS keychain or `$PSI_API_KEY` straight into the
+request. Never run the lookup on its own, which prints the key, and never put
+the key in a file, the repo, a URL, or a command.
 
 ## 5. Budgets
 

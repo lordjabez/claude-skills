@@ -134,19 +134,41 @@ site, query the CrUX API directly.
 Without a key the API shares a small anonymous quota and often answers 429
 "Quota exceeded". That happened while this skill was written, so the field
 parsing was checked against Google's documented response shape and not a live
-response. Create a key in Google Cloud (PageSpeed Insights API enabled) and
-keep it in the macOS keychain:
+response.
+
+### Using an API key
+
+The developer does the setup, so the key never passes through Claude:
+
+1. Create a key in Google Cloud with the PageSpeed Insights API enabled, and
+   restrict the key to that one API. A leaked key can then only spend its
+   PageSpeed quota.
+2. Store it in the macOS keychain from their own terminal. This prompts for
+   the value, which keeps it out of shell history:
 
 ```bash
-security add-generic-password -a "$USER" -s psi-api-key -w   # prompts for the value
+security add-generic-password -a "$USER" -s psi-api-key -w
+```
+
+Then run the request with the key piped in:
+
+```bash
 security find-generic-password -s psi-api-key -w | sed 's/^/X-Goog-Api-Key: /' |
   curl -sG -H @- https://www.googleapis.com/pagespeedonline/v5/runPagespeed \
     --data-urlencode "url=$URL" -d strategy=mobile -d category=performance -o "$OUT/psi.json"
 ```
 
-Do not put the key in a file, a command echoed back, or the repo. A URL sent
-to PSI is fetched by Google and may be logged, so only send public URLs the
-developer has approved.
+Off macOS or in CI, have the secret store set `PSI_API_KEY` and replace the
+first line with `printf 'X-Goog-Api-Key: %s\n' "$PSI_API_KEY" |`.
+
+- Don't run the keychain lookup without the pipe, echo the variable, or add
+  `-v` or `--trace` to curl. Each one prints the key.
+- Don't add `-L`. curl would resend the header to wherever a redirect points.
+- If the key shows up in output, a file, or a commit, tell the developer to
+  delete it in Google Cloud and create a new one.
+
+A URL sent to PSI is fetched by Google and may be logged, so only send public
+URLs the developer has approved.
 
 ## Real-device check
 
