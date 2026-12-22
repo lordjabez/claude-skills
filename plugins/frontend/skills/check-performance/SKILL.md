@@ -165,9 +165,10 @@ Work down the findings in order of estimated savings, and re-measure after each.
 - **Empty field data.** The URL has too little traffic. PSI falls back to the
   origin; if that is empty too, there is no field data, so rely on lab runs and
   a real device.
-- **Auth-gated pages.** Lighthouse sees the login page. Use `--extra-headers`
-  with a session cookie from a test account, never a real user's, and keep it
-  out of files and logs.
+- **Pages behind a login.** Lighthouse sees the login page. Ask the developer
+  for a local instance that serves the page without one, using invented data.
+  Don't use `--extra-headers` for a cookie or token: Lighthouse sends it to
+  every host the page loads from, CDNs and analytics included.
 - **Leftover reports.** Delete `$OUT` when done; reports embed page content
   and screenshots.
 - **Chasing the score.** The 0 to 100 score hides which metric moved. Fix

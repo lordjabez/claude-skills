@@ -13,21 +13,20 @@ Advisory: exits 1 only when a page fails to load, never for layout findings.
 One-time setup:  uv run --with playwright playwright install chromium
 
 Usage: check_responsiveness.py URL [URL ...] [--widths 320,360] [--out DIR]
-                           [--min-font 12] [--auth-header-env VAR]
+                           [--min-font 12]
 """
 
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urlparse
 
-from playwright.sync_api import Browser, Error, Page, sync_playwright
+from playwright.sync_api import Browser, Error, sync_playwright
 
 DEFAULT_WIDTHS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1536]
 PHONE_MAX = 500
@@ -124,33 +123,6 @@ def parse_viewport_meta(content: str | None) -> list[str]:
     return problems
 
 
-def origin(url: str) -> tuple[str, str | None, int | None]:
-    parts = urlsplit(url)
-    return parts.scheme, parts.hostname, parts.port or {"http": 80, "https": 443}.get(parts.scheme)
-
-
-def authorize(page: Page, url: str, value: str) -> None:
-    """Send an Authorization header to the origin of url and nowhere else.
-
-    Playwright's own header options and routes carry the header through redirects
-    to other origins. The browser's Fetch events pause every hop, so each is checked.
-    """
-    cdp = page.context.new_cdp_session(page)
-
-    def handle(event: dict[str, Any]) -> None:
-        request = event["request"]
-        headers = {k: v for k, v in request["headers"].items() if k.lower() != "authorization"}
-        if origin(request["url"]) == origin(url):
-            headers["Authorization"] = value
-        cdp.send(
-            "Fetch.continueRequest",
-            {"requestId": event["requestId"], "headers": [{"name": k, "value": v} for k, v in headers.items()]},
-        )
-
-    cdp.on("Fetch.requestPaused", handle)
-    cdp.send("Fetch.enable", {"patterns": [{"urlPattern": "*"}]})
-
-
 def check(browser: Browser, url: str, width: int, out: Path, args: argparse.Namespace) -> int:
     """Check one URL at one width. Returns the number of findings."""
     touch = width <= TABLET_MAX
@@ -162,11 +134,9 @@ def check(browser: Browser, url: str, width: int, out: Path, args: argparse.Name
     )
     try:
         page = context.new_page()
-        if args.auth_header_env:
-            authorize(page, url, os.environ[args.auth_header_env])
         page.goto(url, wait_until="networkidle", timeout=30_000)
         facts: dict[str, Any] = page.evaluate(PROBE_JS, [args.min_font, width])
-        slug = re.sub(r"[^a-z0-9]+", "-", (urlsplit(url).netloc + urlsplit(url).path).lower()).strip("-")
+        slug = re.sub(r"[^a-z0-9]+", "-", (urlparse(url).netloc + urlparse(url).path).lower()).strip("-")
         shot = out / f"{slug}-{width}.png"
         page.screenshot(path=str(shot), full_page=True)
     finally:
@@ -200,7 +170,6 @@ def main() -> int:
     ap.add_argument("--widths", default=",".join(map(str, DEFAULT_WIDTHS)), help="comma-separated CSS px widths")
     ap.add_argument("--out", type=Path, help="screenshot directory (default: a new temp directory)")
     ap.add_argument("--min-font", type=float, default=12, help="flag rendered text below this px size")
-    ap.add_argument("--auth-header-env", help="name of an env var holding an Authorization header value, sent only to each URL's own origin")
     args = ap.parse_args()
 
     widths = [int(w) for w in args.widths.split(",")]

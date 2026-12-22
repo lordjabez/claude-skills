@@ -69,7 +69,7 @@ both `uswds.min.js` and a framework port.
 
 Follow `${CLAUDE_SKILL_DIR}/../check-accessibility/SKILL.md` for the sampled
 pages and states. It runs pa11y (axe-core and HTML_CodeSniffer) at 320px and
-1280px, reaches modals, error states, and logged-in pages with Playwright,
+1280px, reaches modals and error states with Playwright,
 and summarizes everything into one table by rule with the WCAG criterion.
 Rate its rows with the severity scale in section 5, and take "tools and
 versions" for the report from its summary header.

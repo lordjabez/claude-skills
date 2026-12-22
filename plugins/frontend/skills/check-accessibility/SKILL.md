@@ -3,7 +3,7 @@ name: check-accessibility
 description: >-
   Runs automated WCAG 2.1 AA checks with axe-core and HTML_CodeSniffer (pa11y)
   against rendered pages of any web front-end, at 320px and 1280px, and for
-  states that need interaction (open modal, form with errors, logged-in pages)
+  states that need interaction (open modal, form with errors)
   with Playwright and @axe-core/playwright. A bundled script collapses the raw
   JSON into one findings table grouped by rule, with WCAG success criterion,
   impact, count, and where each issue occurs. Use when a developer asks to
@@ -33,7 +33,7 @@ the report format.
   representative page per template (home, content, each form type, a data
   table) and say that is the sample.
 - List the states that need setup: a form with validation errors, an open
-  modal or menu, a multi-step flow, anything behind a login.
+  modal or menu, a multi-step flow.
 - Test a running instance. Rendered output shows runtime ARIA and focus
   behavior that templates hide. Start the app locally if needed.
 
@@ -68,11 +68,10 @@ results.
 Run each page at 320px and 1280px. The nav, tables, and step indicators swap
 markup between widths, so one viewport misses issues.
 
-## 3. States and logins: Playwright with axe
+## 3. States: Playwright with axe
 
-pa11y can click and type through `actions` in its config, but a login there
-would put credentials in a file. Use the bundled
-`${CLAUDE_SKILL_DIR}/scripts/axe-states.cjs` instead. Copy it into a temp directory, add states in
+For states that need interaction, use the bundled
+`${CLAUDE_SKILL_DIR}/scripts/axe-states.cjs`. Copy it into a temp directory, add states in
 `states()` (a click, a form submit, an expanded menu), then:
 
 ```bash
@@ -88,19 +87,12 @@ It writes one JSON file with every page and state at both viewports, so
 `summarize.py` needs no labels for it. It reports axe `violations` and
 `incomplete` (items the tool could not decide, which need a human).
 
-### Credentials
+### Pages behind a login
 
-Never write credentials into a file, a script, or the repo, and never echo
-them. Read them from the environment or the macOS keychain:
-
-```bash
-export A11Y_LOGIN_URL=http://localhost:8000/login A11Y_USER=test-user
-A11Y_PASS="$(security find-generic-password -s my-app-a11y -a "$A11Y_USER" -w)"; export A11Y_PASS
-```
-
-Use a dedicated test account with no real data. If none exists, ask the
-developer to create one and store it with `security add-generic-password -U -s my-app-a11y -a test-user -w`,
-which prompts for the secret so it stays out of shell history.
+Pages are assumed to need no login. For a screen that sits behind one, ask the
+developer for a local instance that serves it without a login, using invented
+data. Don't pass credentials, cookies, or auth headers to these tools, and list
+any page that couldn't be reached as not tested.
 
 ## 4. Summarize
 
@@ -158,8 +150,8 @@ pages and states it was not pointed at.
   by axe-core and HTML_CodeSniffer on the sampled pages" and list the manual
   checks still open.
 - **Only one viewport tested.** Run 320px and 1280px; markup differs.
-- **Only the logged-out, initial state tested.** Errors, modals, and
-  authenticated pages hold most real problems. Use section 3.
+- **Only the initial state tested.** Errors, modals, and menus hold most
+  real problems. Use section 3.
 - **`npx pa11y` hangs or Chrome fails to launch.** Check the first-run
   download finished, then retry with `--timeout 60000`. In a container or CI
   add `"chromeLaunchConfig":{"args":["--no-sandbox"]}` to the config file.
@@ -169,7 +161,5 @@ pages and states it was not pointed at.
   `node_modules` of the directory used in `npm install --prefix`.
 - **Standalone `@axe-core/cli` fails with a ChromeDriver version error.**
   Use the pa11y or Playwright route above instead.
-- **Credentials or tokens saved in a file, config, or report.** Remove them,
-  rotate the secret, and switch to environment variables or the keychain.
 - **Findings duplicated across pages in the report.** Run the summarizer and
   report by rule, not by page.

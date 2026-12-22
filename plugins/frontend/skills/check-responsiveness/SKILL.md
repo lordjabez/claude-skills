@@ -117,15 +117,10 @@ data from the pages they captured.
 
 ## Pages behind a login
 
-Credentials come from environment variables or the keychain and are never
-written to a file, a command line, or a screenshot's URL. For a token or
-header scheme, put the full `Authorization` value in an env var and pass
-`--auth-header-env VAR`. The header goes only to the exact origin of each
-URL tested, so give the final URL if the site redirects to another host or
-scheme, and expect an API on a separate host to go without it. For form logins, write a throwaway
-Playwright script in the scratchpad that reads the username and password
-from the environment, then reuse the browser context to take the shots.
-Do not save Playwright storage-state files into the repo.
+Pages are assumed to need no login. For a screen that sits behind one, ask the
+developer for a local instance that serves it without a login, using invented
+data. Don't pass credentials, cookies, or auth headers to these tools, and list
+any page that couldn't be reached as not tested.
 
 ## Failure modes
 
