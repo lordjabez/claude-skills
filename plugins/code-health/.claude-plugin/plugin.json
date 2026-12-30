@@ -1,0 +1,11 @@
+{
+  "name": "code-health",
+  "description": "Keep a codebase healthy: evaluate and improve its logging (one native logger, consistent parseable output, sensible levels, less noise, coverage where failures would otherwise be undiagnosable, no secrets in the output), and review its README, CLAUDE.md, and other documentation against the current code.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Judson Neer",
+    "email": "jud@greyflannelconsulting.com"
+  },
+  "homepage": "https://github.com/lordjabez/claude-skills",
+  "license": "MIT"
+}

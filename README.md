@@ -1,8 +1,9 @@
 # Claude Skills
 
 Agent Skills for [Claude Code](https://code.claude.com), published as a plugin
-marketplace. Each skill is its own plugin, so you install only the ones you
-want and only pay context for those.
+marketplace. Skills ship as small plugins, alone or grouped with close
+relatives, so you install only the ones you want and only pay context for
+those.
 
 ## Installation
 
@@ -15,12 +16,11 @@ Add the marketplace once:
 Then install whichever skills you want:
 
 ```bash
+/plugin install code-health@claude-skills
 /plugin install create-skill@claude-skills
 /plugin install draw-architecture-diagram@claude-skills
 /plugin install frontend@claude-skills
-/plugin install improve-logging@claude-skills
 /plugin install style-of-the-faith@claude-skills
-/plugin install update-documentation@claude-skills
 /plugin install write-as-jud@claude-skills
 /plugin install write-readme@claude-skills
 ```
@@ -60,22 +60,26 @@ place. Ships a `tokens.css` for HTML and WeasyPrint output, and a
 `tokens.py` reader for Python scripts that build Office files, plus a set of
 Slack- and Discord-ready custom emoji drawn from the palette.
 
-### improve-logging
+### code-health
 
-Evaluates a codebase's logging and improves it in ordered passes: one native
-logger configured at the entry point, a consistent parseable format with
-timestamps, levels, and correlation IDs, levels that mean the same thing
-everywhere, noise removed, lines added where a failure would otherwise leave
-nothing to go on, lazy formatting and no blocking I/O on hot paths, and no
-secrets or personal data in the output. Before changing a format or message it
-looks for alarms, metric filters, and tests that parse the current output.
-Includes search patterns and idioms for Python, Node, Java, Go, C#, and shell.
+Skills that keep any codebase in good shape, and the home for more of the
+kind. Two so far:
 
-### update-documentation
+- `improve-logging`: evaluates a codebase's logging and improves it in ordered
+  passes: one native logger configured at the entry point, a consistent
+  parseable format with timestamps, levels, and correlation IDs, levels that
+  mean the same thing everywhere, noise removed, lines added where a failure
+  would otherwise leave nothing to go on, lazy formatting and no blocking I/O
+  on hot paths, and no secrets or personal data in the output. Before changing
+  a format or message it looks for alarms, metric filters, and tests that parse
+  the current output. Includes search patterns and idioms for Python, Node,
+  Java, Go, C#, and shell.
+- `update-documentation`: reviews `README.md`, `CLAUDE.md`, and other
+  documentation across a repo for stale, missing, or contradictory content.
+  Runs in a subagent so the review does not consume the main session's context.
 
-Reviews `README.md`, `CLAUDE.md`, and other documentation across a repo for
-stale, missing, or contradictory content. Runs in a subagent so the review does
-not consume the main session's context.
+Replaces the earlier `improve-logging` and `update-documentation` plugins.
+Uninstall those and install this one.
 
 ### frontend
 
@@ -163,13 +167,13 @@ Prerequisites, Usage, To-Do, and References sections, every tool linked, every
 literal backticked, and no marketing. Derived from a dozen of my public
 READMEs. Like `write-as-jud`, it's a worked example to fork.
 
-## Why one plugin per skill
+## How skills are grouped into plugins
 
 Every installed skill's description sits in Claude's context in every session,
 whether or not the skill fires. Bundling unrelated skills charges that cost to
-people who wanted one of them. Skills here ship separately unless they are a
-system that has to be co-present, in which case they would ship as a single
-plugin.
+people who wanted one of them. A skill ships as its own plugin unless it
+belongs to a family that the same repos want together (`code-health`,
+`frontend`) or to a system whose parts depend on each other (`write-as-jud`).
 
 ## Contributing
 

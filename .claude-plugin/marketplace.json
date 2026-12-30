@@ -8,6 +8,16 @@
   },
   "plugins": [
     {
+      "name": "code-health",
+      "source": "./plugins/code-health",
+      "description": "Keep a codebase healthy: evaluate and improve its logging (one native logger, consistent parseable output, sensible levels, less noise, coverage where failures would otherwise be undiagnosable, no secrets in the output), and review its README, CLAUDE.md, and other documentation against the current code.",
+      "category": "development",
+      "author": {
+        "name": "Judson Neer"
+      },
+      "homepage": "https://github.com/lordjabez/claude-skills"
+    },
+    {
       "name": "create-skill",
       "source": "./plugins/create-skill",
       "description": "Build a new Claude Code skill, or restructure an existing one, using progressive disclosure. Covers naming, writing a description that actually triggers, splitting content into bundled files versus scripts, and verifying a skill fires.",
@@ -38,30 +48,10 @@
       "homepage": "https://github.com/lordjabez/claude-skills"
     },
     {
-      "name": "improve-logging",
-      "source": "./plugins/improve-logging",
-      "description": "Evaluate a codebase's logging and improve it: one native logger configured in one place, consistent parseable output with timestamps, severity, and correlation IDs, sensible log levels, less noise, coverage where failures would otherwise be undiagnosable, no avoidable performance cost, and no secrets or personal data in the output.",
-      "category": "development",
-      "author": {
-        "name": "Judson Neer"
-      },
-      "homepage": "https://github.com/lordjabez/claude-skills"
-    },
-    {
       "name": "style-of-the-faith",
       "source": "./plugins/style-of-the-faith",
       "description": "Visual identity for the Church of the Incandescent Filaments: named palette, typography, and color roles, centralized so deck, document, and artifact skills share one source of truth.",
       "category": "design",
-      "author": {
-        "name": "Judson Neer"
-      },
-      "homepage": "https://github.com/lordjabez/claude-skills"
-    },
-    {
-      "name": "update-documentation",
-      "source": "./plugins/update-documentation",
-      "description": "Reviews and updates a repo's documentation (README.md, CLAUDE.md, and any other docs) against the current code, using a subagent so the review stays out of the main context.",
-      "category": "productivity",
       "author": {
         "name": "Judson Neer"
       },
