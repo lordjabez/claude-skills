@@ -18,6 +18,7 @@ Then install whichever skills you want:
 /plugin install create-skill@claude-skills
 /plugin install draw-architecture-diagram@claude-skills
 /plugin install frontend@claude-skills
+/plugin install improve-logging@claude-skills
 /plugin install style-of-the-faith@claude-skills
 /plugin install update-documentation@claude-skills
 /plugin install write-as-jud@claude-skills
@@ -58,6 +59,17 @@ build decks, documents, and artifacts load it so colors and fonts live in one
 place. Ships a `tokens.css` for HTML and WeasyPrint output, and a
 `tokens.py` reader for Python scripts that build Office files, plus a set of
 Slack- and Discord-ready custom emoji drawn from the palette.
+
+### improve-logging
+
+Evaluates a codebase's logging and improves it in ordered passes: one native
+logger configured at the entry point, a consistent parseable format with
+timestamps, levels, and correlation IDs, levels that mean the same thing
+everywhere, noise removed, lines added where a failure would otherwise leave
+nothing to go on, lazy formatting and no blocking I/O on hot paths, and no
+secrets or personal data in the output. Before changing a format or message it
+looks for alarms, metric filters, and tests that parse the current output.
+Includes search patterns and idioms for Python, Node, Java, Go, C#, and shell.
 
 ### update-documentation
 

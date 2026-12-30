@@ -38,6 +38,16 @@
       "homepage": "https://github.com/lordjabez/claude-skills"
     },
     {
+      "name": "improve-logging",
+      "source": "./plugins/improve-logging",
+      "description": "Evaluate a codebase's logging and improve it: one native logger configured in one place, consistent parseable output with timestamps, severity, and correlation IDs, sensible log levels, less noise, coverage where failures would otherwise be undiagnosable, no avoidable performance cost, and no secrets or personal data in the output.",
+      "category": "development",
+      "author": {
+        "name": "Judson Neer"
+      },
+      "homepage": "https://github.com/lordjabez/claude-skills"
+    },
+    {
       "name": "style-of-the-faith",
       "source": "./plugins/style-of-the-faith",
       "description": "Visual identity for the Church of the Incandescent Filaments: named palette, typography, and color roles, centralized so deck, document, and artifact skills share one source of truth.",

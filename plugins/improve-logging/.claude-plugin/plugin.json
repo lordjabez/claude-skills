@@ -1,0 +1,11 @@
+{
+  "name": "improve-logging",
+  "description": "Evaluate a codebase's logging and improve it: one native logger configured in one place, consistent parseable output with timestamps, severity, and correlation IDs, sensible log levels, less noise, coverage where failures would otherwise be undiagnosable, no avoidable performance cost, and no secrets or personal data in the output.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Judson Neer",
+    "email": "jud@greyflannelconsulting.com"
+  },
+  "homepage": "https://github.com/lordjabez/claude-skills",
+  "license": "MIT"
+}
